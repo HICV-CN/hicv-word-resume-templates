@@ -67,6 +67,9 @@ checked_downloads = set()
 home = by_file[(DOCS / "index.html").resolve()]
 assert home.checkboxes == [f"submission-{index}" for index in range(1, 9)], "Missing submission checks"
 assert "submission-checklist" in home.ids
+home_html = home.file.read_text(encoding="utf-8")
+assert home_html.index('id="baibian"') < home_html.index('id="start"') < home_html.index('id="latest"'), "Demo must precede routes and updates"
+assert home_html.index('id="baibian"') < home_html.index('class="stats"'), "Template statistics must follow the demo"
 for page in pages:
     assert page.h1_count == 1, f"Expected one H1: {page.file}"
     assert page.canonical == page.url, f"Invalid canonical: {page.file}"

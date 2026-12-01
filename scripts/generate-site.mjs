@@ -328,6 +328,13 @@ button, input { font: inherit; }
 .nav-links .nav-cta { color: var(--brand); }
 .hero { padding: 64px 0 0; background: white; }
 .hero-copy { max-width: 880px; padding-bottom: 46px; }
+.hero.home-hero { padding-top: 28px; }
+.home-hero .hero-copy { max-width: 100%; padding-bottom: 28px; }
+.home-hero h1 { font-size: 40px; margin-bottom: 12px; }
+.home-hero .hero-promise { font-size: 18px; margin-bottom: 0; }
+.home-hero .actions { margin-top: 18px; }
+.home-hero + main > .feature-demo { padding-top: 28px; padding-bottom: 32px; }
+.home-overview .lead { max-width: 100%; }
 .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 800; text-transform: uppercase; }
 h1 { max-width: 900px; margin: 0 0 18px; font-size: 52px; line-height: 1.12; letter-spacing: 0; }
 h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; letter-spacing: 0; }
@@ -453,6 +460,7 @@ footer p { margin: 0; color: #d0d5dd; font-size: 13px; }
   h1 { font-size: 44px; }
   .resource-list { grid-template-columns: 1fr; }
   .feature-demo .inner { grid-template-columns: 1fr; }
+  .home-hero + main > .feature-demo .demo-frame { grid-row: 1; }
   .category { grid-template-columns: 38px minmax(0, 1fr); }
   .category-link { grid-column: 2; }
 }
@@ -463,6 +471,14 @@ footer p { margin: 0; color: #d0d5dd; font-size: 13px; }
   .nav-links { width: 100%; gap: 10px 18px; overflow-x: auto; padding-bottom: 1px; font-size: 13px; }
   .nav-links a { white-space: nowrap; }
   .hero { padding-top: 42px; }
+  .hero.home-hero { padding-top: 20px; }
+  .home-hero h1 { font-size: 28px; line-height: 1.25; }
+  .home-hero .hero-promise { font-size: 16px; }
+  .home-hero .hero-copy { padding-bottom: 20px; }
+  .home-hero .eyebrow { margin-bottom: 10px; font-size: 12px; }
+  .home-hero .actions { margin-top: 14px; }
+  .home-hero .button { font-size: 14px; }
+  .home-hero + main > .feature-demo { padding-top: 16px; }
   .hero-copy { padding-bottom: 34px; }
   h1 { font-size: 36px; }
   h2 { font-size: 26px; }
@@ -716,24 +732,18 @@ function submissionChecklist() {
   return `<section class="band" id="submission-checklist"><div class="inner"><div class="section-head"><div><h2>投递前，给这份简历最后一次核对</h2><p class="section-intro">模板选好只是开始。把内容、文件与投递要求逐项对齐，认真对待每一次机会。</p></div><a class="text-link" href="guides/word-resume-pdf-checklist/">查看文件检查指南 →</a></div><form class="checklist" data-checklist><fieldset><legend>本次投递的 8 项检查</legend><div class="checklist-items">${submissionChecks.map((item, index) => `<label for="submission-${index + 1}"><input id="submission-${index + 1}" type="checkbox"><span>${escapeHtml(item)}</span></label>`).join("")}</div></fieldset><p class="checklist-status" data-checklist-status role="status" hidden></p><div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_checklist_edit")}">去 HICV 完善投递稿</a><button class="button" type="reset">重新核对</button><a class="text-link" href="catalog/">需要 Word 文件 →</a></div></form><p class="choice-note">这是投递准备核对，不是简历评分，也不代表获得面试或录用的保证。涉及在线功能与费用，请查看 <a href="${hicvUrl("home_nov19_checklist_pricing", "github_pages", "/pricing")}">官网权益说明</a>。</p></div></section>`;
 }
 
-const homeBody = `<header class="hero"><div class="inner">
+const homeBody = `<header class="hero home-hero"><div class="inner">
   <div class="hero-copy">
     <p class="eyebrow">HICV · 根据真实求职反馈持续打磨</p>
     <h1>HICV 简历模板与 Word 模板库</h1>
     <p class="hero-promise">每一次来之不易的求职机会，都值得一份认真准备的简历。</p>
-    <p class="lead">让关键经历被清楚看见，让投递前的准备更充分。HICV 根据用户反馈持续改进模板预览、样式调整与导出体验，帮助你把精力放在经历表达与岗位匹配上。先试在线模板，也可下载本库 2,132 套 Word 模板。</p>
-    <p><a href="${hicvUrl("home_trust_updates", "github_pages", "/updates")}">查看用户反馈与公开迭代记录 →</a></p>
     <div class="actions">
-      <a class="button primary" href="${hicvUrl("home_primary_cta")}">用 HICV 认真准备这次投递</a>
+      <a class="button primary" href="${hicvUrl("home_primary_cta")}">去 HICV 选模板，试试百变</a>
       <a class="button" href="catalog/">搜索全部 ${files.length} 套 Word 模板</a>
     </div>
-    <div class="quick-links"><a href="#start">按需求选在线模板</a><a href="#latest">12 月求职准备</a><a href="#submission-checklist">投递前 8 项核对</a><a href="#choose">在线模板与 Word 怎么选</a><a href="#styles">更多页数与风格</a><a href="guides/campus-resume-checklist/">2027 届秋招投递检查</a><a href="guides/resume-without-internship/">没有实习经历怎么写</a><a href="guides/word-resume-pdf-checklist/">Word 转 PDF 检查</a></div>
   </div>
-  <div class="stats"><div class="stat"><strong>${files.length.toLocaleString("zh-CN")}</strong><span>套可编辑 DOCX</span></div><div class="stat"><strong>${grouped.size}</strong><span>个资源分类</span></div><div class="stat"><strong>Word / WPS</strong><span>下载后直接编辑</span></div></div>
 </div></header>
 <main>
-  ${intentRoutes()}
-  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 12 月求职准备</p><h2>整理今年的经历，准备下一次机会</h2><p class="section-intro">新增年底简历更新指南，保留寒假实习与按岗位改简历的方法。先整理真实经历，再用模板清楚呈现。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${hicvUrl("home_nov19_winter", "github_pages", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
   <section class="feature-demo" id="baibian"><div class="inner">
     <div class="feature-copy">
       <p class="eyebrow">HICV 百变模板</p>
@@ -747,6 +757,14 @@ const homeBody = `<header class="hero"><div class="inner">
       <div class="demo-caption"><strong>百变模板演示</strong><span>在 HICV 模板列表页进入，可组合头部、模块、配色与背景。</span></div>
     </div>
   </div></section>
+  <section class="band home-overview"><div class="inner">
+    <p class="lead">让关键经历被清楚看见，让投递前的准备更充分。HICV 根据用户反馈持续改进模板预览、样式调整与导出体验，帮助你把精力放在经历表达与岗位匹配上。先试在线模板，也可下载本库 2,132 套 Word 模板。</p>
+    <p><a href="${hicvUrl("home_trust_updates", "github_pages", "/updates")}">查看用户反馈与公开迭代记录 →</a></p>
+  <div class="stats"><div class="stat"><strong>${files.length.toLocaleString("zh-CN")}</strong><span>套可编辑 DOCX</span></div><div class="stat"><strong>${grouped.size}</strong><span>个资源分类</span></div><div class="stat"><strong>Word / WPS</strong><span>下载后直接编辑</span></div></div>
+    <div class="quick-links"><a href="#start">按需求选在线模板</a><a href="#latest">12 月求职准备</a><a href="#submission-checklist">投递前 8 项核对</a><a href="#choose">在线模板与 Word 怎么选</a><a href="#styles">更多页数与风格</a><a href="guides/campus-resume-checklist/">2027 届秋招投递检查</a><a href="guides/resume-without-internship/">没有实习经历怎么写</a><a href="guides/word-resume-pdf-checklist/">Word 转 PDF 检查</a></div>
+  </div></section>
+  ${intentRoutes()}
+  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 12 月求职准备</p><h2>整理今年的经历，准备下一次机会</h2><p class="section-intro">新增年底简历更新指南，保留寒假实习与按岗位改简历的方法。先整理真实经历，再用模板清楚呈现。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${hicvUrl("home_nov19_winter", "github_pages", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
   ${editingChoice()}
   ${submissionChecklist()}
   <section class="band alt" id="previews"><div class="inner"><div class="section-head"><div><h2>精选模板预览</h2><p class="section-intro">全部由仓库中的真实 DOCX 直接渲染，保持原始版式比例，不使用示意图。</p></div><a class="text-link" href="${repoUrl}/tree/main/templates">浏览全部文件 →</a></div>${previewGrid(previewItems.filter((item) => item.featured !== false))}</div></section>
