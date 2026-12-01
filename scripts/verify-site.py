@@ -24,6 +24,7 @@ class Page(HTMLParser):
         self.canonical = None
         self.rows = []
         self.checkboxes = []
+        self.videos = []
         self.schemas = []
         self.schema_text = None
         self.feed(file.read_text(encoding="utf-8"))
@@ -39,7 +40,9 @@ class Page(HTMLParser):
             self.checkboxes.append(attrs.get("id"))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.canonical = attrs["href"]
-        for key in ("href", "src"):
+        if tag == "video":
+            self.videos.append(attrs)
+        for key in ("href", "src", "poster"):
             if key in attrs:
                 self.links.append(urljoin(self.url, attrs[key]))
         if "data-resource-row" in attrs:
@@ -68,6 +71,11 @@ for page in pages:
     assert page.h1_count == 1, f"Expected one H1: {page.file}"
     assert page.canonical == page.url, f"Invalid canonical: {page.file}"
     assert page.schemas, f"Missing structured data: {page.file}"
+    assert len(page.videos) == 1, f"Expected one demo per page: {page.file}"
+    for video in page.videos:
+        assert video.get("width") == "900" and video.get("height") == "500"
+        assert video.get("preload") == "none" and "autoplay" not in video
+        assert "controls" in video and "poster" in video
     assert len(page.rows) == len(set(page.rows)), f"Duplicate template: {page.file}"
     if page.file.is_relative_to(DOCS / "categories"):
         assert page.rows, f"Empty category: {page.file}"
