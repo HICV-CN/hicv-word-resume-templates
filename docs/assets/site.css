@@ -67,6 +67,12 @@ button.button { cursor: pointer; }
 .reading blockquote p { margin: 0; }
 .reading p, .reading li { overflow-wrap: anywhere; }
 .guide-toc { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; }
+.intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; margin-top: 24px; }
+.intent-grid article { border-top: 2px solid var(--accent); padding-top: 18px; }
+.intent-grid p { font-size: 14px; }
+.demo-teaser { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.demo-teaser summary { cursor: pointer; color: var(--brand); font-weight: 700; min-height: 44px; }
+.demo-teaser video { display: block; width: 100%; max-width: 900px; height: auto; aspect-ratio: 9 / 5; object-fit: contain; background: #111827; }
 .updated { font-size: 13px; }
 .checklist { margin: 24px 0 0; }
 .checklist fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }

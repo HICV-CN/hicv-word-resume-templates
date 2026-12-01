@@ -10,9 +10,11 @@ HICV 根据用户反馈持续打磨模板预览、样式调整与导出体验，
 
 **[在线浏览模板并制作简历](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_primary)** · [搜索全部 Word 模板](https://hicv-cn.github.io/hicv-word-resume-templates/catalog/) · [查看完整模板索引](./TEMPLATE_INDEX.md)
 
-## 2026 年 11 月 19 日更新
+## 2026 年 12 月 1 日更新
 
-本次新增“按岗位改简历”和“面试前复盘简历”2 篇指南，累计 8 篇；首页增加可勾选的 [投递前 8 项核对](https://hicv-cn.github.io/hicv-word-resume-templates/#submission-checklist)。原有 2,132 套 DOCX、26 个模板专题和完整目录搜索全部保留，本次没有新增 DOCX。
+新增 [年底更新简历指南](https://hicv-cn.github.io/hicv-word-resume-templates/guides/year-end-resume-refresh/)，累计 9 篇；保留 [投递前 8 项核对](https://hicv-cn.github.io/hicv-word-resume-templates/#submission-checklist)、2,132 套 DOCX 和 26 个模板专题。百变模板视频也加入搜索、分类下载和指南页面，先看实际效果，再决定在线制作还是下载 Word。
+
+**[先试免费在线模板](https://hicv.cn/templates/category/mianfei?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_free)** · [寒假实习模板](https://hicv.cn/templates/category/hanjiashixi?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_winter) · [社招模板](https://hicv.cn/templates/category/shezhao?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_experienced) · [Gitee 国内下载与指南](https://gitee.com/hicv-cn/hicv-word-resume-templates)
 
 先选出与岗位有关的真实经历，再用 [HICV 在线模板](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_nov19_prepare) 调整版式、完善表达，最后打开导出文件逐项核对。模板帮助清楚呈现能力，不代替岗位匹配和面试准备。
 
@@ -30,6 +32,8 @@ HICV 根据用户反馈持续打磨模板预览、样式调整与导出体验，
 指南中的 2027 届指毕业年份，2026 年秋季指准备与投递时间。招聘对象、格式和截止时间请以企业公告为准。
 
 ## 百变模板：在线调整简历版式
+
+[![百变模板演示画面：点击前往 HICV 模板列表](docs/assets/baibian-demo.jpg)](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_video_cover)
 
 HICV.cn 模板列表页已上线百变模板功能，可自由组合简历头部布局、模块样式、主题配色和页面背景。用同一份简历内容，就能快速切换简约清爽、正式商务等不同投递风格。
 

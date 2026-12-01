@@ -2,14 +2,15 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { guides } from "./guide-content.mjs";
+import { campaignDate, campaignUrl, demoVideo, routes } from "./campaign-content.mjs";
 
 const root = process.cwd();
 const templatesDir = path.join(root, "templates");
 const docsDir = path.join(root, "docs");
 const repoUrl = "https://github.com/HICV-CN/hicv-word-resume-templates";
 const pagesUrl = "https://hicv-cn.github.io/hicv-word-resume-templates";
-const updatedAt = "2026-11-19";
-const baibianVideoUrl = "https://prod-oss.hicv.cn/template/baibian-video-900-30fps.mp4";
+const updatedAt = campaignDate;
+const baibianVideoUrl = demoVideo;
 
 const categoryDescriptions = new Map([
   ["01_表格简历", "传统表格式简历，适合信息密度高、格式稳妥的中文求职场景。"],
@@ -355,6 +356,12 @@ button.button { cursor: pointer; }
 .reading blockquote p { margin: 0; }
 .reading p, .reading li { overflow-wrap: anywhere; }
 .guide-toc { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; }
+.intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; margin-top: 24px; }
+.intent-grid article { border-top: 2px solid var(--accent); padding-top: 18px; }
+.intent-grid p { font-size: 14px; }
+.demo-teaser { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.demo-teaser summary { cursor: pointer; color: var(--brand); font-weight: 700; min-height: 44px; }
+.demo-teaser video { display: block; width: 100%; max-width: 900px; height: auto; aspect-ratio: 9 / 5; object-fit: contain; background: #111827; }
 .updated { font-size: 13px; }
 .checklist { margin: 24px 0 0; }
 .checklist fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -542,7 +549,15 @@ function guideLinks(selectedGuides = guides, prefix = "") {
 }
 
 function onlineNudge(content, pathname = "/templates", prefix = "../../") {
-  return `<aside class="online-nudge"><h3>认真准备这次投递，从合适的模板开始</h3><p>HICV 根据用户反馈持续打磨模板与编辑体验。想让关键经历呈现得更清楚，并继续完善内容、导出 PDF，可以先试在线模板。若招聘方要求 DOCX，或你需要离线精细调整，下方 Word 文件仍可直接下载。</p><div class="actions"><a class="button primary" href="${hicvUrl(content, "github_pages", pathname)}">先去 HICV 选模板</a><a class="text-link" href="${prefix}index.html#choose">比较在线模板与 Word 的利弊 →</a></div></aside>`;
+  return `<aside class="online-nudge"><h3>认真准备这次投递，从合适的模板开始</h3><p>HICV 根据用户反馈持续打磨模板与编辑体验。想让关键经历呈现得更清楚，并继续完善内容、导出 PDF，可以先试在线模板。若招聘方要求 DOCX，或你需要离线精细调整，下方 Word 文件仍可直接下载。</p><div class="actions"><a class="button primary" href="${hicvUrl(content, "github_pages", pathname)}">先去 HICV 选模板</a><a class="text-link" href="${prefix}index.html#choose">比较在线模板与 Word 的利弊 →</a></div>${demoTeaser(`${content}_video`, prefix)}</aside>`;
+}
+
+function demoTeaser(content, prefix = "") {
+  return `<details class="demo-teaser"><summary>看百变模板演示：同一份内容，试试不同版式</summary><video src="${baibianVideoUrl}" poster="${prefix}assets/baibian-demo.jpg" width="900" height="500" controls playsinline preload="none" aria-label="百变模板演示：头部、模块与背景调整"></video><p>头部布局、模块样式、主题配色与背景可组合。先看演示，再到 HICV 模板列表选择适合自己的版式。</p><div class="actions"><a class="button primary" href="${campaignUrl("github_pages", content)}">去模板列表，试试百变模板</a><a class="text-link" href="${baibianVideoUrl}">单独打开视频 →</a></div></details>`;
+}
+
+function intentRoutes() {
+  return `<section class="band" id="start"><div class="inner"><div class="section-head"><div><h2>你现在要准备哪一份简历？</h2><p class="section-intro">想少花时间调格式，可以先去 HICV 选版式、完善内容并导出核对；需要 DOCX 或离线编辑，Word 模板仍在下方。</p></div></div><div class="intent-grid">${routes.map((route) => `<article><h3>${route.title}</h3><p>${route.description}</p><a href="${campaignUrl("github_pages", `home_dec01_${route.slug}`, route.path)}">${route.cta} →</a></article>`).join("")}</div><p class="choice-note">在线模板与仓库 Word 文件并非一一对应。部分功能需要登录，高级模板与 AI 额度以 <a href="${campaignUrl("github_pages", "home_dec01_terms", "/pricing")}">官网权益说明</a> 为准。</p></div></section>`;
 }
 
 function editingChoice() {
@@ -712,12 +727,13 @@ const homeBody = `<header class="hero"><div class="inner">
       <a class="button primary" href="${hicvUrl("home_primary_cta")}">用 HICV 认真准备这次投递</a>
       <a class="button" href="catalog/">搜索全部 ${files.length} 套 Word 模板</a>
     </div>
-    <div class="quick-links"><a href="#latest">11 月求职准备</a><a href="#submission-checklist">投递前 8 项核对</a><a href="#choose">在线模板与 Word 怎么选</a><a href="#styles">更多页数与风格</a><a href="guides/campus-resume-checklist/">2027 届秋招投递检查</a><a href="guides/resume-without-internship/">没有实习经历怎么写</a><a href="guides/word-resume-pdf-checklist/">Word 转 PDF 检查</a></div>
+    <div class="quick-links"><a href="#start">按需求选在线模板</a><a href="#latest">12 月求职准备</a><a href="#submission-checklist">投递前 8 项核对</a><a href="#choose">在线模板与 Word 怎么选</a><a href="#styles">更多页数与风格</a><a href="guides/campus-resume-checklist/">2027 届秋招投递检查</a><a href="guides/resume-without-internship/">没有实习经历怎么写</a><a href="guides/word-resume-pdf-checklist/">Word 转 PDF 检查</a></div>
   </div>
   <div class="stats"><div class="stat"><strong>${files.length.toLocaleString("zh-CN")}</strong><span>套可编辑 DOCX</span></div><div class="stat"><strong>${grouped.size}</strong><span>个资源分类</span></div><div class="stat"><strong>Word / WPS</strong><span>下载后直接编辑</span></div></div>
 </div></header>
 <main>
-  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 11 月求职准备</p><h2>投得更有针对性，面试时也能讲清楚</h2><p class="section-intro">本期新增岗位版简历与面试复盘指南，继续保留寒假实习准备。先整理真实经历，再用合适的模板清楚呈现。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${hicvUrl("home_nov19_winter", "github_pages", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
+  ${intentRoutes()}
+  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 12 月求职准备</p><h2>整理今年的经历，准备下一次机会</h2><p class="section-intro">新增年底简历更新指南，保留寒假实习与按岗位改简历的方法。先整理真实经历，再用模板清楚呈现。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${hicvUrl("home_nov19_winter", "github_pages", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
   <section class="feature-demo" id="baibian"><div class="inner">
     <div class="feature-copy">
       <p class="eyebrow">HICV 百变模板</p>
@@ -727,7 +743,7 @@ const homeBody = `<header class="hero"><div class="inner">
       <div class="actions"><a class="button primary" href="${hicvUrl("home_baibian_cta")}">去试试百变模板</a><a class="button" href="${baibianVideoUrl}">打开演示视频</a></div>
     </div>
     <div class="demo-frame">
-      <video src="${baibianVideoUrl}" width="900" height="500" muted autoplay loop playsinline controls preload="metadata" aria-label="HICV 百变模板功能演示视频"></video>
+      <video src="${baibianVideoUrl}" width="900" height="500" poster="assets/baibian-demo.jpg" playsinline controls preload="none" aria-label="HICV 百变模板功能演示视频"></video>
       <div class="demo-caption"><strong>百变模板演示</strong><span>在 HICV 模板列表页进入，可组合头部、模块、配色与背景。</span></div>
     </div>
   </div></section>
@@ -744,7 +760,7 @@ const homeBody = `<header class="hero"><div class="inner">
 
 const homeHtml = pageShell({
   title: "Word 简历模板免费下载_2027届秋招与应届生简历_HICV",
-  description: `免费搜索 ${files.length} 套 Word 简历模板，覆盖校招、实习、行业岗位与英文简历。11 月更新：按岗位改简历、面试复盘与投递前 8 项核对，保留寒假实习指南，也可去 HICV 在线制作。`,
+  description: `免费搜索 ${files.length} 套 Word 简历模板，覆盖校招、实习、行业岗位与英文简历。12 月更新：年底简历整理、寒假实习与百变模板视频，按需求直达 HICV 在线模板，也保留 Word 下载。`,
   canonical: `${pagesUrl}/`,
   body: homeBody,
   schema: {
@@ -823,7 +839,7 @@ for (const guide of guides) {
   const canonical = `${pagesUrl}/guides/${guide.slug}/`;
   const sections = guide.sections.map((section, index) => `<section id="section-${index + 1}"><h2>${escapeHtml(section.title)}</h2>${(section.paragraphs ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}${section.items ? `<ul>${section.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}${section.example ? `<blockquote><p>${escapeHtml(section.example)}</p></blockquote>` : ""}</section>`).join("");
   const relatedCategories = allLandingCategories.filter((category) => guide.categories.includes(category.slug));
-  const body = `<header class="hero"><div class="inner reading"><p class="breadcrumbs"><a href="../../index.html">模板库首页</a> / 简历指南</p><div class="hero-copy"><p class="eyebrow">HICV 简历指南</p><h1>${escapeHtml(guide.title)}</h1><p class="lead">${escapeHtml(guide.description)}</p><p class="updated">HICV 编辑整理 · 更新于 <time datetime="${updatedAt}">${updatedAt}</time></p><nav class="guide-toc" aria-label="文章目录">${guide.sections.map((section, index) => `<a href="#section-${index + 1}">${escapeHtml(section.title)}</a>`).join("")}</nav></div></div></header><main><article class="band"><div class="inner reading">${sections}</div></article><section class="band alt"><div class="inner reading"><h2>选择一份配套模板</h2><p>${escapeHtml(guide.onlineAdvice ?? "Word 文件可下载到本地编辑；在线模板可在 HICV 中继续制作。")}</p><p>在线模板与仓库 DOCX 并非一一对应。在线保存与相关功能可能需要登录，高级模板和部分 AI 功能有会员或额度限制，具体以 <a href="${hicvUrl(`guide_${guide.slug}_pricing`, "github_pages", "/pricing")}">官网权益说明</a> 为准。</p><ul>${relatedCategories.map((category) => `<li><a href="../../categories/${category.slug}/">${category.title}</a></li>`).join("")}</ul><div class="actions"><a class="button primary" href="${hicvUrl(`guide_${guide.slug}_templates`, "github_pages", guide.hicvPath)}">${guide.cta}</a><a class="button" href="${hicvUrl(`guide_${guide.slug}_examples`, "github_pages", "/fanwen")}">参考岗位简历范文</a></div></div></section><section class="band"><div class="inner"><div class="section-head"><h2>继续阅读</h2></div>${guideLinks(guides.filter((item) => item.slug !== guide.slug), "../../")}</div></section></main>`;
+  const body = `<header class="hero"><div class="inner reading"><p class="breadcrumbs"><a href="../../index.html">模板库首页</a> / 简历指南</p><div class="hero-copy"><p class="eyebrow">HICV 简历指南</p><h1>${escapeHtml(guide.title)}</h1><p class="lead">${escapeHtml(guide.description)}</p><p class="updated">HICV 编辑整理 · 更新于 <time datetime="${updatedAt}">${updatedAt}</time></p><nav class="guide-toc" aria-label="文章目录">${guide.sections.map((section, index) => `<a href="#section-${index + 1}">${escapeHtml(section.title)}</a>`).join("")}</nav></div></div></header><main><article class="band"><div class="inner reading">${sections}</div></article><section class="band alt"><div class="inner reading"><h2>选择一份配套模板</h2>${demoTeaser(`guide_${guide.slug}_video`, "../../")}<p>${escapeHtml(guide.onlineAdvice ?? "Word 文件可下载到本地编辑；在线模板可在 HICV 中继续制作。")}</p><p>在线模板与仓库 DOCX 并非一一对应。在线保存与相关功能可能需要登录，高级模板和部分 AI 功能有会员或额度限制，具体以 <a href="${hicvUrl(`guide_${guide.slug}_pricing`, "github_pages", "/pricing")}">官网权益说明</a> 为准。</p><ul>${relatedCategories.map((category) => `<li><a href="../../categories/${category.slug}/">${category.title}</a></li>`).join("")}</ul><div class="actions"><a class="button primary" href="${hicvUrl(`guide_${guide.slug}_templates`, "github_pages", guide.hicvPath)}">${guide.cta}</a><a class="button" href="${hicvUrl(`guide_${guide.slug}_examples`, "github_pages", "/fanwen")}">参考岗位简历范文</a></div></div></section><section class="band"><div class="inner"><div class="section-head"><h2>继续阅读</h2></div>${guideLinks(guides.filter((item) => item.slug !== guide.slug), "../../")}</div></section></main>`;
   const guideDir = path.join(docsDir, "guides", guide.slug);
   await fs.mkdir(guideDir, { recursive: true });
   await fs.writeFile(path.join(guideDir, "index.html"), pageShell({
