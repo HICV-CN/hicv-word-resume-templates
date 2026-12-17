@@ -1,4 +1,4 @@
-export const campaignDate = "2026-12-01";
+export const campaignDate = "2026-12-17";
 export const demoVideo = "https://prod-oss.hicv.cn/template/baibian-video-900-30fps.mp4";
 export const routes = [
   { slug: "free", title: "先试免费在线模板", description: "先选免费版式，整理自己的经历，再核对导出文件。高级模板与 AI 权益以官网提示为准。", path: "/templates/category/mianfei", cta: "查看免费在线模板" },

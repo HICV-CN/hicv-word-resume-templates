@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { guides } from "./guide-content.mjs";
+import { guides, projectExamples } from "./guide-content.mjs";
 import { campaignDate, campaignUrl, demoVideo, routes } from "./campaign-content.mjs";
 
 const root = process.cwd();
@@ -335,6 +335,16 @@ button, input { font: inherit; }
 .home-hero .actions { margin-top: 18px; }
 .home-hero + main > .feature-demo { padding-top: 28px; padding-bottom: 32px; }
 .home-overview .lead { max-width: 100%; }
+.rewrite { border-top: 1px solid var(--line); }
+.rewrite summary { cursor: pointer; color: var(--ink); padding: 16px 0; font-weight: 700; }
+.rewrite summary::marker { color: var(--accent); }
+.rewrite .actions { align-items: center; margin: 16px 0 24px; }
+.rewrite .choice-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.rewrite p { margin: 0; }
+.rewrite strong { display: block; margin-bottom: 6px; }
+.rewrite .after { color: var(--ink); }
+.rewrite .after strong { color: var(--accent); }
+.rewrite .layout-tip { margin-top: 14px; font-size: 14px; }
 .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 800; text-transform: uppercase; }
 h1 { max-width: 900px; margin: 0 0 18px; font-size: 52px; line-height: 1.12; letter-spacing: 0; }
 h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; letter-spacing: 0; }
@@ -472,6 +482,7 @@ footer p { margin: 0; color: #d0d5dd; font-size: 13px; }
   .nav-links a { white-space: nowrap; }
   .hero { padding-top: 42px; }
   .hero.home-hero { padding-top: 20px; }
+  .rewrite .choice-columns { grid-template-columns: 1fr; }
   .home-hero h1 { font-size: 28px; line-height: 1.25; }
   .home-hero .hero-promise { font-size: 16px; }
   .home-hero .hero-copy { padding-bottom: 20px; }
@@ -570,6 +581,24 @@ function onlineNudge(content, pathname = "/templates", prefix = "../../") {
 
 function demoTeaser(content, prefix = "") {
   return `<details class="demo-teaser"><summary>看百变模板演示：同一份内容，试试不同版式</summary><video src="${baibianVideoUrl}" poster="${prefix}assets/baibian-demo.jpg" width="900" height="500" controls playsinline preload="none" aria-label="百变模板演示：头部、模块与背景调整"></video><p>头部布局、模块样式、主题配色与背景可组合。先看演示，再到 HICV 模板列表选择适合自己的版式。</p><div class="actions"><a class="button primary" href="${campaignUrl("github_pages", content)}">去模板列表，试试百变模板</a><a class="text-link" href="${baibianVideoUrl}">单独打开视频 →</a></div></details>`;
+}
+
+function projectRewrites() {
+  return `<section class="band" id="project-examples"><div class="inner">
+    <div class="section-head"><div><h2>简历里的项目经历，怎么写得更具体？</h2>
+      <p class="section-intro">同一场校园讲座，三个岗位各写一段。以下为虚构示例，请按自己的分工和实际结果改写。</p></div>
+      <a class="text-link" href="guides/project-experience-examples/">看完整改写思路与自查清单 →</a></div>
+    ${projectExamples.map((item, index) => `<details class="rewrite" id="project-${item.slug}"${index === 0 ? " open" : ""}>
+      <summary>${escapeHtml(item.role)} · ${escapeHtml(item.task)}</summary>
+      <div class="choice-columns">
+        <p><strong>原句</strong>${escapeHtml(item.before)}</p>
+        <p class="after"><strong>改写后</strong>${escapeHtml(item.after)}</p>
+      </div>
+      <p class="layout-tip">${escapeHtml(item.layout)}</p>
+      <div class="actions"><a class="button primary" href="${campaignUrl("github_pages", `home_project_${item.slug}`)}">去 HICV 选模板</a>
+        <span>搜索关键词：${escapeHtml(item.role)}</span></div>
+    </details>`).join("")}
+  </div></section>`;
 }
 
 function intentRoutes() {
@@ -738,7 +767,7 @@ const homeBody = `<header class="hero home-hero"><div class="inner">
     <h1>HICV 简历模板与 Word 模板库</h1>
     <p class="hero-promise">每一次来之不易的求职机会，都值得一份认真准备的简历。</p>
     <div class="actions">
-      <a class="button primary" href="${hicvUrl("home_primary_cta")}">去 HICV 选模板，试试百变</a>
+      <a class="button primary" href="${hicvUrl("home_primary_cta")}">去 HICV 试试百变模板</a>
       <a class="button" href="catalog/">搜索全部 ${files.length} 套 Word 模板</a>
     </div>
   </div>
@@ -757,14 +786,15 @@ const homeBody = `<header class="hero home-hero"><div class="inner">
       <div class="demo-caption"><strong>百变模板演示</strong><span>在 HICV 模板列表页进入，可组合头部、模块、配色与背景。</span></div>
     </div>
   </div></section>
-  <section class="band home-overview"><div class="inner">
+  ${projectRewrites()}
+  <section class="band alt home-overview"><div class="inner">
     <p class="lead">让关键经历被清楚看见，让投递前的准备更充分。HICV 根据用户反馈持续改进模板预览、样式调整与导出体验，帮助你把精力放在经历表达与岗位匹配上。先试在线模板，也可下载本库 2,132 套 Word 模板。</p>
     <p><a href="${hicvUrl("home_trust_updates", "github_pages", "/updates")}">查看用户反馈与公开迭代记录 →</a></p>
   <div class="stats"><div class="stat"><strong>${files.length.toLocaleString("zh-CN")}</strong><span>套可编辑 DOCX</span></div><div class="stat"><strong>${grouped.size}</strong><span>个资源分类</span></div><div class="stat"><strong>Word / WPS</strong><span>下载后直接编辑</span></div></div>
     <div class="quick-links"><a href="#start">按需求选在线模板</a><a href="#latest">12 月求职准备</a><a href="#submission-checklist">投递前 8 项核对</a><a href="#choose">在线模板与 Word 怎么选</a><a href="#styles">更多页数与风格</a><a href="guides/campus-resume-checklist/">2027 届秋招投递检查</a><a href="guides/resume-without-internship/">没有实习经历怎么写</a><a href="guides/word-resume-pdf-checklist/">Word 转 PDF 检查</a></div>
   </div></section>
   ${intentRoutes()}
-  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 12 月求职准备</p><h2>整理今年的经历，准备下一次机会</h2><p class="section-intro">新增年底简历更新指南，保留寒假实习与按岗位改简历的方法。先整理真实经历，再用模板清楚呈现。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${hicvUrl("home_nov19_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${hicvUrl("home_nov19_winter", "github_pages", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
+  <section class="band alt" id="latest"><div class="inner"><div class="section-head"><div><p class="eyebrow"><time datetime="${updatedAt}">${updatedAt.replaceAll("-", ".")}</time> · 12 月求职准备</p><h2>从项目经历到投递稿</h2><p class="section-intro">先看项目改写对照，再按年底换岗或寒假实习的需要，挑出最相关的经历。</p></div></div>${guideLinks(guides.filter((guide) => guide.featured))}<div class="actions"><a class="button primary" href="${campaignUrl("github_pages", "home_dec17_templates")}">在 HICV 选择岗位模板</a><a class="button" href="${campaignUrl("github_pages", "home_dec17_winter", "/templates/category/hanjiashixi")}">准备寒假实习简历</a><a class="text-link" href="#submission-checklist">投递前再核对一遍 →</a></div></div></section>
   ${editingChoice()}
   ${submissionChecklist()}
   <section class="band alt" id="previews"><div class="inner"><div class="section-head"><div><h2>精选模板预览</h2><p class="section-intro">全部由仓库中的真实 DOCX 直接渲染，保持原始版式比例，不使用示意图。</p></div><a class="text-link" href="${repoUrl}/tree/main/templates">浏览全部文件 →</a></div>${previewGrid(previewItems.filter((item) => item.featured !== false))}</div></section>
@@ -777,8 +807,8 @@ const homeBody = `<header class="hero home-hero"><div class="inner">
 </main>`;
 
 const homeHtml = pageShell({
-  title: "Word 简历模板免费下载_2027届秋招与应届生简历_HICV",
-  description: `免费搜索 ${files.length} 套 Word 简历模板，覆盖校招、实习、行业岗位与英文简历。12 月更新：年底简历整理、寒假实习与百变模板视频，按需求直达 HICV 在线模板，也保留 Word 下载。`,
+  title: "Word 简历模板免费下载_2027届校招与寒假实习简历_HICV",
+  description: `免费搜索 ${files.length} 套 Word 简历模板，覆盖校招、寒假实习、行业岗位与英文简历。参考开发、运营和数据分析的项目经历改写示例，观看百变模板演示，在线选版式或下载 DOCX。`,
   canonical: `${pagesUrl}/`,
   body: homeBody,
   schema: {

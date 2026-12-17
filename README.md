@@ -10,9 +10,23 @@ HICV 根据用户反馈持续打磨模板预览、样式调整与导出体验，
 
 **[在线浏览模板并制作简历](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_primary)** · [搜索全部 Word 模板](https://hicv-cn.github.io/hicv-word-resume-templates/catalog/) · [查看完整模板索引](./TEMPLATE_INDEX.md)
 
-## 2026 年 12 月 1 日更新
+## 百变模板：在线调整简历版式
 
-新增 [年底更新简历指南](https://hicv-cn.github.io/hicv-word-resume-templates/guides/year-end-resume-refresh/)，累计 9 篇；保留 [投递前 8 项核对](https://hicv-cn.github.io/hicv-word-resume-templates/#submission-checklist)、2,132 套 DOCX 和 26 个模板专题。百变模板视频也加入搜索、分类下载和指南页面，先看实际效果，再决定在线制作还是下载 Word。
+[![百变模板演示画面：点击前往 HICV 模板列表](docs/assets/baibian-demo.jpg)](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_video_cover)
+
+同一段项目经历，换成单栏或分栏，哪种更容易读？用百变模板组合简历头部、模块样式、配色与背景，再核对分页。
+
+**[试试 HICV 百变模板](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_baibian_template)** · [查看演示视频](https://prod-oss.hicv.cn/template/baibian-video-900-30fps.mp4)
+
+## 2026 年 12 月 17 日更新：项目经历怎么写？
+
+**原句：** 负责活动报名系统的接口开发和测试。
+
+**改写后（虚构示例）：** 为校园讲座开发报名接口。针对重复提交，用活动编号和用户编号组成唯一键；用并发请求验证同一用户在同一场讲座只生成一条报名记录。
+
+同一场讲座，运营可以写通知怎么改，数据分析可以写到场率怎么算。先看 [三个岗位的改写对照](https://hicv-cn.github.io/hicv-word-resume-templates/#project-examples) 或 [完整写作指南](https://hicv-cn.github.io/hicv-word-resume-templates/guides/project-experience-examples/)，再去 **[HICV 按岗位选模板](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_project_examples)**，用自己的真实经历试排。
+
+[年底更新简历](https://hicv-cn.github.io/hicv-word-resume-templates/guides/year-end-resume-refresh/) · [全部 10 篇指南](https://hicv-cn.github.io/hicv-word-resume-templates/#guides) · [投递前 8 项核对](https://hicv-cn.github.io/hicv-word-resume-templates/#submission-checklist)
 
 **[先试免费在线模板](https://hicv.cn/templates/category/mianfei?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_free)** · [寒假实习模板](https://hicv.cn/templates/category/hanjiashixi?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_winter) · [社招模板](https://hicv.cn/templates/category/shezhao?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_experienced) · [Gitee 国内下载与指南](https://gitee.com/hicv-cn/hicv-word-resume-templates)
 
@@ -30,14 +44,6 @@ HICV 根据用户反馈持续打磨模板预览、样式调整与导出体验，
 | 已下载，准备排版与投递 | [Word / WPS 排版与 PDF 检查](https://hicv-cn.github.io/hicv-word-resume-templates/guides/word-resume-pdf-checklist/) | [按岗位参考简历范文](https://hicv.cn/fanwen?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_october_examples) |
 
 指南中的 2027 届指毕业年份，2026 年秋季指准备与投递时间。招聘对象、格式和截止时间请以企业公告为准。
-
-## 百变模板：在线调整简历版式
-
-[![百变模板演示画面：点击前往 HICV 模板列表](docs/assets/baibian-demo.jpg)](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=resume_202612&utm_content=readme_video_cover)
-
-HICV.cn 模板列表页已上线百变模板功能，可自由组合简历头部布局、模块样式、主题配色和页面背景。用同一份简历内容，就能快速切换简约清爽、正式商务等不同投递风格。
-
-**[试试 HICV 百变模板](https://hicv.cn/templates?utm_source=github&utm_medium=referral&utm_campaign=word_resume_templates&utm_content=readme_baibian_template)** · [查看演示视频](https://prod-oss.hicv.cn/template/baibian-video-900-30fps.mp4)
 
 ## 在线模板与 Word 怎么选
 

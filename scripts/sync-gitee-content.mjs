@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { guides } from "./guide-content.mjs";
+import { guides, projectExamples } from "./guide-content.mjs";
 import { campaignDate, campaignUrl, demoVideo, routes } from "./campaign-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,7 +26,20 @@ const videoBlock = (repo, poster) => `### 看百变模板演示，再选自己�
 // Read every destination before writing so an unexpected checkout fails early.
 const readmes = await Promise.all(repositories.map(async ([repo, intro]) => ({ repo, intro, text: await fs.readFile(path.join(mirrorRoot, repo, "README.md"), "utf8") })));
 for (const { repo, intro, text } of readmes) {
-  const block = `${start}\n## ${campaignDate} · 12 月求职准备\n\n${intro}\n\n**[先用 HICV 在线模板准备这次投递](${link(repo, "primary")})**\n\n${videoBlock(repo, "assets/baibian-demo.jpg")}\n\n| 你现在的需求 | 直接去 HICV |\n| --- | --- |\n${routes.map((route) => `| ${route.title} | [${route.cta}](${link(repo, route.slug, route.path)}) |`).join("\n")}\n\n### 内容准备好，再开始制作\n\n- [年底更新简历：整理今年的工作与项目](${guideBase}/year-end-resume-refresh.md)\n- [寒假实习：到岗安排与项目经历](${guideBase}/winter-internship-resume.md)\n- [投不同岗位：调整重点与管理版本](${guideBase}/tailor-resume-to-job.md)\n- [全部 ${guides.length} 篇实用指南](${guideBase}/README.md)\n\n在线使用可能需要登录，高级模板与部分 AI 功能有会员或额度限制，以 [官网权益说明](${link(repo, "pricing", "/pricing")}) 为准。模板帮助呈现真实能力，不保证面试或录用；要求 DOCX 时优先使用 Word 文件。\n${end}`;
+  const example = projectExamples.find((item) => item.slug === (
+    repo.endsWith("-creative") ? "operations" :
+    repo.endsWith("-industry") || repo.endsWith("-multi") ? "analytics" : "development"
+  ));
+  const rewrite = `### 项目经历怎么写：${example.role}（虚构示例）
+
+原句：${example.before}
+
+改写：${example.after}
+
+${example.layout}
+
+[对照开发、运营和数据分析的写法](${guideBase}/project-experience-examples.md) · **[去 HICV 选模板](${link(repo, `project_${example.slug}`)})**（搜索「${example.role}」）`;
+  const block = `${start}\n## ${campaignDate} · 项目经历改写与寒假实习简历\n\n${intro}\n\n**[先用 HICV 在线模板准备这次投递](${link(repo, "primary")})**\n\n${videoBlock(repo, "assets/baibian-demo.jpg")}\n\n| 你现在的需求 | 直接去 HICV |\n| --- | --- |\n${routes.map((route) => `| ${route.title} | [${route.cta}](${link(repo, route.slug, route.path)}) |`).join("\n")}\n\n${rewrite}\n\n### 内容准备好，再开始制作\n\n- [年底更新简历：整理今年的工作与项目](${guideBase}/year-end-resume-refresh.md)\n- [寒假实习：到岗安排与项目经历](${guideBase}/winter-internship-resume.md)\n- [投不同岗位：调整重点与管理版本](${guideBase}/tailor-resume-to-job.md)\n- [全部 ${guides.length} 篇实用指南](${guideBase}/README.md)\n\n在线使用可能需要登录，高级模板与部分 AI 功能有会员或额度限制，以 [官网权益说明](${link(repo, "pricing", "/pricing")}) 为准。模板帮助呈现真实能力，不保证面试或录用；要求 DOCX 时优先使用 Word 文件。\n${end}`;
   const begin = text.indexOf(start);
   const finish = text.indexOf(end);
   if ((begin < 0) !== (finish < 0) || (begin >= 0 && finish < begin)) throw new Error(`Invalid campaign markers: ${repo}`);

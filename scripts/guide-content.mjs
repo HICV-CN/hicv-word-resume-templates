@@ -1,4 +1,57 @@
+export const projectExamples = [
+  {
+    slug: "development", role: "后端开发", task: "避免重复报名",
+    before: "负责活动报名系统的接口开发和测试。",
+    after: "为校园讲座开发报名接口。针对重复提交，用活动编号和用户编号组成唯一键；用并发请求验证同一用户在同一场讲座只生成一条报名记录。",
+    tip: "技术名词可以少写一个，测试条件别省。面试时能否解释，同一个人报名两场不同讲座会发生什么？",
+    layout: "选项目描述空间充足的单栏版式，把问题、实现和测试放在一起。",
+  },
+  {
+    slug: "operations", role: "活动运营", task: "减少报名后的重复咨询",
+    before: "负责讲座宣传、社群维护和用户答疑。",
+    after: "整理校园讲座报名群里的重复提问，发现大家常把签到时间当成开场时间。重写报名成功通知，分列签到和开场时间，附上入口地图，并同步更新群公告。",
+    tip: "没有统计咨询量的变化，就把交付物写清楚。对比两版通知，读者能看出你做了什么判断、改了哪句话。",
+    layout: "选能放作品链接的版式，附上可公开的通知样稿，隐去群成员信息。",
+  },
+  {
+    slug: "analytics", role: "数据分析", task: "算清讲座到场率",
+    before: "使用 Excel 统计报名和签到数据，制作报表。",
+    after: "按场次和学号去重签到记录，与报名表匹配，剔除已取消的报名。以有效报名人数为分母、其中已签到人数为分子，按场次计算到场率，另列现场临时报名人数。",
+    tip: "工具之外，说明如何处理例外。临时到场的人是否算入原报名人群？把规则写清楚，别人才能复算。",
+    layout: "选正文宽一些的版式，让统计口径和结论出现在同一段，避免长句挤进侧栏。",
+  },
+];
+
 export const guides = [
+  {
+    slug: "project-experience-examples",
+    publishedAt: "2026-12-17",
+    featured: true,
+    title: "简历项目经历怎么写？开发、运营、数据分析的改写前后对照",
+    shortTitle: "项目经历怎么写，看看三个岗位的改写对照",
+    description: "以一场校园讲座为例，分别写清开发、运营和数据分析的个人贡献。没有增长数据，也能用测试结果、交付物或统计口径说明工作。",
+    categories: ["campus-recruitment", "internship-entry-level", "technology-resume", "operations-ecommerce", "minimalist-single-page", "professional-resume"],
+    hicvPath: "/templates",
+    cta: "去 HICV 按岗位选模板",
+    onlineAdvice: "在 HICV 模板列表搜索目标岗位，先用最长的一段项目经历试排。换成百变模板比较布局时，看看项目名、你的任务和结果能不能连着读完。",
+    sections: [
+      {
+        title: "先把“参与项目”拆成自己的一个动作",
+        paragraphs: ["试着回答三个问题：当时出了什么问题？哪一步是你亲手做的？留下了什么能核对的结果？先写下答案，再决定是否需要交代项目背景。", "下面是同一场校园讲座中三个不同分工的虚构示例。只参考与你实际工作相符的写法，别把整个团队的分工写成自己的经历。"],
+        example: "起草句式：为了解决【具体问题】，我做了【个人行动】，通过【测试、交付或反馈】确认【结果】。",
+      },
+      ...projectExamples.map(({ role, task, before, after, tip, layout }) => ({
+        title: `${role}：${task}`,
+        paragraphs: [`原句：${before}`, `改写：${after}`, tip],
+        example: `排版建议：${layout}`,
+      })),
+      {
+        title: "写完后，试着删掉第一句",
+        paragraphs: ["如果第一句只是介绍学校、社团或活动规模，删掉后仍能读懂你的贡献，就把背景压缩到项目名里。篇幅不够时，先删重复的职责和工具清单，保留能解释你做过什么的细节。"],
+        items: ["把课程作业、校园活动和企业实习如实区分，写明日期和分工。", "逐一核对数字、统计范围和验证方法。没有记录的提升幅度不写。", "导出后检查项目标题有没有孤零零留在上一页，作品链接能否在未登录时正常打开。"],
+      },
+    ],
+  },
   {
     slug: "year-end-resume-refresh",
     publishedAt: "2026-12-01",
@@ -21,7 +74,7 @@ export const guides = [
   {
     slug: "tailor-resume-to-job",
     publishedAt: "2026-11-19",
-    featured: true,
+    featured: false,
     title: "同一份简历投不同岗位怎么改：岗位要求、经历排序与版本管理",
     shortTitle: "投不同岗位，简历到底改哪里",
     description: "不只修改求职意向：把招聘要求对应到真实经历，调整内容顺序、贡献表达和技能证据，并保存每次投递版本。附校招与社招 Word 模板入口。",

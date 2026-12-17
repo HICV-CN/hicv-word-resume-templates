@@ -4,7 +4,7 @@ import json
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 
@@ -70,6 +70,13 @@ assert "submission-checklist" in home.ids
 home_html = home.file.read_text(encoding="utf-8")
 assert home_html.index('id="baibian"') < home_html.index('id="start"') < home_html.index('id="latest"'), "Demo must precede routes and updates"
 assert home_html.index('id="baibian"') < home_html.index('class="stats"'), "Template statistics must follow the demo"
+assert home_html.index('id="baibian"') < home_html.index('id="project-examples"') < home_html.index('id="start"')
+for role in ("development", "operations", "analytics"):
+    assert f"project-{role}" in home.ids
+    targets = [urlsplit(link) for link in home.links
+               if parse_qs(urlsplit(link).query).get("utm_content") == [f"home_project_{role}"]]
+    assert len(targets) == 1 and targets[0].netloc == "hicv.cn" and targets[0].path == "/templates"
+    assert parse_qs(targets[0].query).get("utm_source") == ["github_pages"]
 for page in pages:
     assert page.h1_count == 1, f"Expected one H1: {page.file}"
     assert page.canonical == page.url, f"Invalid canonical: {page.file}"

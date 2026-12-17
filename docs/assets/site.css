@@ -46,6 +46,16 @@ button, input { font: inherit; }
 .home-hero .actions { margin-top: 18px; }
 .home-hero + main > .feature-demo { padding-top: 28px; padding-bottom: 32px; }
 .home-overview .lead { max-width: 100%; }
+.rewrite { border-top: 1px solid var(--line); }
+.rewrite summary { cursor: pointer; color: var(--ink); padding: 16px 0; font-weight: 700; }
+.rewrite summary::marker { color: var(--accent); }
+.rewrite .actions { align-items: center; margin: 16px 0 24px; }
+.rewrite .choice-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; }
+.rewrite p { margin: 0; }
+.rewrite strong { display: block; margin-bottom: 6px; }
+.rewrite .after { color: var(--ink); }
+.rewrite .after strong { color: var(--accent); }
+.rewrite .layout-tip { margin-top: 14px; font-size: 14px; }
 .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 800; text-transform: uppercase; }
 h1 { max-width: 900px; margin: 0 0 18px; font-size: 52px; line-height: 1.12; letter-spacing: 0; }
 h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; letter-spacing: 0; }
@@ -183,6 +193,7 @@ footer p { margin: 0; color: #d0d5dd; font-size: 13px; }
   .nav-links a { white-space: nowrap; }
   .hero { padding-top: 42px; }
   .hero.home-hero { padding-top: 20px; }
+  .rewrite .choice-columns { grid-template-columns: 1fr; }
   .home-hero h1 { font-size: 28px; line-height: 1.25; }
   .home-hero .hero-promise { font-size: 16px; }
   .home-hero .hero-copy { padding-bottom: 20px; }
